@@ -1,2 +1,2 @@
 # Przetwarzanie-jezyka-naturalnego-projekt-ko-cowy-s30302
-Rag
+Team members: Przemysław Rządkowski
