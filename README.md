@@ -1,12 +1,12 @@
 # Przetwarzanie-jezyka-naturalnego-projekt-ko-cowy-s30302
 Team members: Przemysław Rządkowski
 
-> **Etap:** kamień milowy 01 — wybór tematu i określenie zakresu.
+> **Etap:** kamień milowy 01 - wybór tematu i określenie zakresu.
 > Dobór metod, metryk i podziału danych nastąpi w etapie 02.
 
 ## 1. Temat i problem
 
-**Tytuł roboczy:** Wyszukiwanie instrukcji naprawczych OWASP dla anglojęzycznych opisów podatności (CVE) —
+**Tytuł roboczy:** Wyszukiwanie instrukcji naprawczych OWASP dla anglojęzycznych opisów podatności (CVE) -
 porównanie wariantów wyszukiwania w systemie RAG.
 
 **Problem NLP.** RAG (*retrieval-augmented generation*, generowanie wspomagane wyszukiwaniem) to układ, w którym
@@ -33,7 +33,7 @@ innego słownictwa (na przykład „sprawdzaj uprawnienia przy każdym żądaniu
 
 Opis podatności w języku angielskim: tekst swobodny o długości od jednego do kilku zdań, w postaci opisu wpisu
 CVE (*Common Vulnerabilities and Exposures*, publiczny katalog znanych podatności) z bazy NVD. System
-wyszukujący **nie otrzymuje** typu podatności — musi go wywnioskować z treści opisu.
+wyszukujący **nie otrzymuje** typu podatności - musi go wywnioskować z treści opisu.
 
 ### Wyjście
 
@@ -68,24 +68,24 @@ powiązać objaw (podmiana identyfikatora w zapytaniu) z właściwą instrukcją
 ### W zakresie
 
 - **Dziesięć typów podatności aplikacji internetowych** (klasyfikacja CWE, *Common Weakness Enumeration*),
-  dla których OWASP ma osobny dokument z instrukcją naprawczą — lista w tabeli w punkcie 3.
+  dla których OWASP ma osobny dokument z instrukcją naprawczą - lista w tabeli w punkcie 3.
 - **Baza wiedzy:** wyłącznie OWASP Cheat Sheet Series w języku angielskim, w wersji zamrożonej na konkretnym
   commicie repozytorium, podzielona na fragmenty według sekcji dokumentów.
 - **Zapytania:** anglojęzyczne opisy CVE z bazy NVD dla wybranych typów podatności, w dwóch wersjach:
   oryginalnej oraz z usuniętą nazwą typu podatności (uzasadnienie w punkcie 3).
 - **Porównanie kilku wariantów części wyszukującej RAG** na tym samym zbiorze zapytań. Konkretne warianty,
   metryki i podział danych zostaną ustalone w etapie 02.
-- **Generowanie instrukcji przez model językowy** — tylko jako demonstracja na małej próbce, bez osobnej oceny.
+- **Generowanie instrukcji przez model językowy** - tylko jako demonstracja na małej próbce, bez osobnej oceny.
 
 ### Poza zakresem
 
-- wykrywanie podatności — na wejściu jest gotowy opis, a nie kod ani aplikacja;
+- wykrywanie podatności - na wejściu jest gotowy opis, a nie kod ani aplikacja;
 - języki inne niż angielski, w tym polski;
 - podatności spoza dziesięciu wybranych typów, w szczególności błędy zarządzania pamięcią (na przykład
   przepełnienie bufora), dla których OWASP Cheat Sheet Series nie zawiera instrukcji;
 - generowanie poprawek kodu i automatyczne łatanie systemów;
 - ekspercka ocena poprawności instrukcji wygenerowanych przez model językowy;
-- trenowanie lub dostrajanie własnych modeli — używane będą wyłącznie gotowe modele;
+- trenowanie lub dostrajanie własnych modeli - używane będą wyłącznie gotowe modele;
 - interfejs użytkownika i wdrożenie produkcyjne.
 
 ## 3. Wstępne sprawdzenie danych
@@ -97,13 +97,13 @@ CWE-918) oraz na wybranych dokumentach OWASP.
 
 | Rola w projekcie | Źródło | Dostęp | Licencja i warunki |
 |---|---|---|---|
-| Zapytania (opisy podatności) | NVD — National Vulnerability Database, [NVD API 2.0](https://nvd.nist.gov/developers/vulnerabilities) (filtr `cweId`) | bez rejestracji; publiczny limit liczby zapytań (bez klucza kilka zapytań na 30 sekund; darmowy klucz zwiększa limit) | opisy CVE: licencja MITRE ([CVE Terms of Use](https://www.cve.org/Legal/TermsOfUse)) — bezpłatna, z prawem do modyfikacji i rozpowszechniania, kopia musi zawierać oznaczenie praw MITRE; NVD ([Terms of Use](https://nvd.nist.gov/developers/terms-of-use)) wymaga informacji podanej na końcu tego pliku, a treści zmienionej nie wolno przypisywać NVD |
+| Zapytania (opisy podatności) | NVD - National Vulnerability Database, [NVD API 2.0](https://nvd.nist.gov/developers/vulnerabilities) (filtr `cweId`) | bez rejestracji; publiczny limit liczby zapytań (bez klucza kilka zapytań na 30 sekund; darmowy klucz zwiększa limit) | opisy CVE: licencja MITRE ([CVE Terms of Use](https://www.cve.org/Legal/TermsOfUse)) - bezpłatna, z prawem do modyfikacji i rozpowszechniania, kopia musi zawierać oznaczenie praw MITRE; NVD ([Terms of Use](https://nvd.nist.gov/developers/terms-of-use)) wymaga informacji podanej na końcu tego pliku, a treści zmienionej nie wolno przypisywać NVD |
 | Baza wiedzy | [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) (repozytorium GitHub, katalog `cheatsheets/`) | publiczne repozytorium, pobranie przez `git clone` | CC BY-SA 4.0 |
 | Etykiety trafności | etykieta CWE wpisu w NVD + ręczne przypisanie CWE → dokumenty OWASP, oparte na oficjalnym indeksie [OWASP Top Ten 2021: Related Cheat Sheets](https://cheatsheetseries.owasp.org/IndexTopTen.html) | jak wyżej | jak wyżej |
 
 ### Przydatność
 
-- **Język:** angielski — zarówno opisy CVE, jak i dokumenty OWASP.
+- **Język:** angielski - zarówno opisy CVE, jak i dokumenty OWASP.
 - **Format:** opisy CVE w JSON (API NVD), dokumenty OWASP w Markdown (144 pliki w katalogu `cheatsheets/`).
 - **Rozmiar bazy wiedzy:** 144 dokumenty; po podziale według sekcji szacunkowo około 2,7 tysiąca fragmentów.
 - **Źródło etykiet:** fragment uznaje się za trafny, jeśli pochodzi z dokumentu przypisanego do typu CWE
@@ -143,7 +143,7 @@ CWE-918) oraz na wybranych dokumentach OWASP.
 4. **Opisy szablonowe.** Część zgłaszających publikuje opisy według jednego wzoru („A vulnerability was detected
    in … The manipulation leads to …”). Losowanie obejmie różne lata i ograniczy liczbę wpisów od jednego
    zgłaszającego, żeby zbiór nie był zdominowany przez jeden styl.
-5. **Etykieta na poziomie dokumentu to przybliżenie** — nie każda sekcja trafnego dokumentu zawiera instrukcję
+5. **Etykieta na poziomie dokumentu to przybliżenie** - nie każda sekcja trafnego dokumentu zawiera instrukcję
    naprawczą. Ograniczenie zostanie opisane w wynikach; w razie potrzeby niewielką próbkę wyników można ocenić
    ręcznie na poziomie fragmentów.
 
